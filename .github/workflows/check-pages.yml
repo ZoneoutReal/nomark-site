@@ -1,0 +1,19 @@
+name: Check legal pages
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-pages:
+    name: check-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check privacy, support, and terms
+        run: python3 check-pages.py
