@@ -16,35 +16,42 @@
     <h1>Privacy Policy</h1>
     <p><strong>App:</strong> NoMark<br>
     <strong>Publisher:</strong> Totem Works Studio, LLC<br>
-    <strong>Effective date:</strong> December 11, 2026</p>
+    <strong>Effective date:</strong> December 23, 2026</p>
 
     <div class="card">
-      <strong>In short:</strong> you can use NoMark without an account. If you use Guest Mode, your watchlist and settings stay on your iPhone. If you choose to create an account, we store your email address and your watchlist and alert settings with our hosting provider, Supabase, so they can sync. NoMark has no ads and no third-party analytics or tracking, and we do not sell your data. Tips are processed by Apple, and we never see your payment details.
+      <strong>In short:</strong> you can use NoMark without an account. If you use Guest Mode, your watchlist and settings stay on your iPhone. If you choose to create an account, we store sign-in details and your watchlist and alert settings with our hosting provider, Supabase, so they can sync. The iPhone app loads published price files from a catalog host on Cloudflare. NoMark has no ads and no third-party analytics or tracking, and we do not sell your data. Tips are processed by Apple, and we never see your payment details.
     </div>
 
     <h2>Guest Mode: data kept on your iPhone</h2>
-    <p>If you use NoMark without an account, the app stores your watchlist, target prices, alerts, favorite brands, notification and quiet-hours settings, appearance choice, and whether you have finished onboarding in the app&rsquo;s storage on your iPhone. This information is not sent to us. You can remove it with <strong>Settings &rsaquo; Clear Local Data</strong>, or by deleting the app.</p>
+    <p>If you use NoMark without an account, the app stores your watchlist, target prices, alerts, favorite categories and stores, size profiles, notification and quiet-hours settings, appearance choice, and whether you have finished onboarding in the app&rsquo;s storage on your iPhone. This information is not sent to us. You can remove it with <strong>Settings &rsaquo; Clear Local Data</strong>, or by deleting the app.</p>
 
     <h2>Optional account</h2>
-    <p>Creating an account is optional. If you create one, we use Supabase, a hosted database and sign-in service, to store:</p>
+    <p>Creating an account is optional. You can sign in with Apple, or with an email address and password. If you create an account, we use Supabase, a hosted database and sign-in service, to store:</p>
     <ul>
-      <li><strong>Your email address and password</strong>, used only to sign you in. Passwords are stored by Supabase in hashed form; we never see your password.</li>
-      <li><strong>Your profile settings</strong>, such as an optional display name, favorite brands or retailers, which alerts you want, and quiet hours.</li>
+      <li><strong>Sign-in details.</strong> For email sign-in, that is your email address and password. Passwords are stored by Supabase in hashed form; we never see your password. For Sign in with Apple, the app sends Apple&rsquo;s identity token to Supabase. Apple may share an email address, including a private relay address. The app asks Apple for name and email so the Apple sheet can complete; NoMark does not copy the Apple name into your NoMark profile.</li>
+      <li><strong>Your profile settings</strong>, such as an optional display name you type in Settings, favorite stores, which alerts you want, and quiet hours. Favorite categories and size profiles stay on the iPhone.</li>
       <li><strong>Your watchlist</strong>, meaning the products you save and any target prices you set.</li>
       <li><strong>Your in-app alerts</strong>, and whether you have read them.</li>
     </ul>
     <p>While you are signed in, your sign-in session is kept in the iPhone Keychain on your device.</p>
     <p>We use this information only to run your account and show your watchlist and alerts. We do not use it for advertising, and we do not sell it.</p>
 
+    <h2>Camera</h2>
+    <p>Scan uses the camera on your iPhone to read product barcodes, QR codes, and hangtag SKU codes. You can also type a code. Camera frames are processed on the device to read the code. NoMark does not upload camera images or save photos from Scan. If you deny camera access, Scan still works from typed entry.</p>
+
     <h2>Service providers</h2>
     <ul>
-      <li><strong>Supabase</strong> hosts account data and the product price data the app displays. Like any web host, its servers process technical information such as your IP address when the app connects.</li>
-      <li><strong>Apple</strong> distributes the app and processes any tips you choose to leave.</li>
+      <li><strong>Cloudflare</strong> hosts the published catalog files the iPhone app reads for prices, search, and scan lookup (<code>nomark-catalog.totemworks.workers.dev</code>). Like any web host, those servers process technical information such as your IP address when the app connects.</li>
+      <li><strong>Supabase</strong> hosts account data. The catalog is assembled from product price records stored there. Like any web host, its servers process technical information such as your IP address when the app connects for sign-in, watchlist, or alerts.</li>
+      <li><strong>Apple</strong> distributes the app, handles Sign in with Apple, and processes any tips you choose to leave.</li>
     </ul>
     <p>We share data with these providers only as needed to run NoMark. We may also disclose information if the law requires it.</p>
 
     <h2>Product images</h2>
-    <p>Some product thumbnails are loaded directly from the retailer&rsquo;s website when they appear on screen. When that happens, the retailer&rsquo;s server receives your IP address and basic device information, as it would if you visited their site. NoMark does not send your account details with those requests.</p>
+    <p>Some product thumbnails are loaded directly from a public image URL when they appear on screen. When that happens, the server that hosts the image receives your IP address and basic device information, as it would if you visited that URL. NoMark does not send your account details with those requests. NoMark does not download those images onto our servers.</p>
+
+    <h2>Retailer links</h2>
+    <p><strong>View at Retailer</strong> opens the product&rsquo;s stored web address in Safari. The current app does not add affiliate tracking parameters to that address. If a later version uses affiliate links, this policy will be updated before that version ships. Opening a retailer page is covered by that retailer&rsquo;s privacy policy.</p>
 
     <h2>Notifications</h2>
     <p>If you allow notifications, NoMark can show price alerts as notifications scheduled on your iPhone. NoMark does not use a remote push service, and we do not collect a device push token.</p>
@@ -57,8 +64,8 @@
       <li>It does not include third-party advertising, analytics, or tracking code.</li>
       <li>It does not track you across other companies&rsquo; apps or websites.</li>
       <li>It does not sell or rent your personal information.</li>
-      <li>It does not access your contacts, location, photos, microphone, or camera.</li>
-      <li>It does not ask for your name, phone number, or home address.</li>
+      <li>It does not access your contacts, location, photos, or microphone.</li>
+      <li>It does not require your phone number or home address.</li>
     </ul>
 
     <h2>Device backups</h2>
@@ -70,11 +77,11 @@
     <h2>Deleting your data</h2>
     <ul>
       <li><strong>Guest Mode:</strong> open Settings in NoMark and tap <strong>Clear Local Data</strong>, or delete the app.</li>
-      <li><strong>Account:</strong> you can remove items from your watchlist and delete alerts inside the app. To delete your account and all data linked to it, email <a href="mailto:totemworks@mail.grokbot.com">totemworks@mail.grokbot.com</a> from the email address on the account with the subject &ldquo;Delete my NoMark account&rdquo;. We will delete your account, profile, watchlist, and alerts, and confirm by email when it is done.</li>
+      <li><strong>Account:</strong> open Settings in NoMark and tap <strong>Delete Account</strong>. That permanently deletes the account, profile, watchlist, and alerts, and returns the app to Guest Mode. You can also remove items from your watchlist and delete alerts inside the app. If you cannot sign in, email <a href="mailto:totemworks@mail.grokbot.com">totemworks@mail.grokbot.com</a> from the email address on the account with the subject &ldquo;Delete my NoMark account&rdquo;.</li>
     </ul>
 
     <h2>Your choices</h2>
-    <p>You can ask to see, correct, or delete the personal information linked to your account by emailing us at the address below. We may need to confirm the request comes from the account&rsquo;s email address.</p>
+    <p>You can ask to see, correct, or delete the personal information linked to your account by using Delete Account in the app, or by emailing us at the address below. We may need to confirm the request comes from the account&rsquo;s email address.</p>
 
     <h2>Changes to this policy</h2>
     <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
