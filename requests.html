@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requested stores – NoMark</title>
+  <meta name="description" content="Public board of stores requested for NoMark. It lists the store domain and status only.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">NoMark</a>
+    <nav><a href="requests.html">Requested stores</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav>
+  </header>
+  <main>
+    <h1>Requested stores</h1>
+    <p class="lead">Stores people asked NoMark to consider. This board never shows who asked.</p>
+    <p>Each row is a store domain, its review status, a public reason, and how many signed-in requests that domain has. A Feasible status means public prices looked collectable. It does not add the store. Collection still needs a terms and robots review.</p>
+
+    <div class="card">
+      <p>Statuses: Requested, Reviewing, Feasible, In progress, Live, Not possible.</p>
+    </div>
+
+    <p id="board-status">Loading requested stores.</p>
+    <table id="board" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Store</th>
+          <th scope="col">Status</th>
+          <th scope="col">Reason</th>
+          <th scope="col">Requests</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Ask for a store</h2>
+    <p>In the iPhone app, open Settings, sign in, and use Request a store. Enter a store domain such as <code>shop.example</code>. Do not paste a search URL, an email address, or a login link.</p>
+    <p>Questions: <a href="mailto:totemworks@mail.grokbot.com">totemworks@mail.grokbot.com</a></p>
+  </main>
+  <footer>
+    <p><a href="index.html">Home</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a></p>
+    <p>&copy; 2026 Totem Works Studio, LLC.</p>
+  </footer>
+  <script>
+    const STATUS_LABELS = {
+      requested: "Requested",
+      reviewing: "Reviewing",
+      feasible: "Feasible",
+      in_progress: "In progress",
+      live: "Live",
+      not_possible: "Not possible",
+    };
+
+    function cell(text) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      return td;
+    }
+
+    async function loadBoard() {
+      const status = document.getElementById("board-status");
+      const table = document.getElementById("board");
+      const body = table.querySelector("tbody");
+      try {
+        const response = await fetch("store-requests.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("board unavailable");
+        }
+        const payload = await response.json();
+        const stores = Array.isArray(payload.stores) ? payload.stores : [];
+        body.replaceChildren();
+        if (stores.length === 0) {
+          status.textContent = "No stores have been requested yet.";
+          table.hidden = true;
+          return;
+        }
+        for (const row of stores) {
+          const tr = document.createElement("tr");
+          tr.append(
+            cell(String(row.domain ?? "")),
+            cell(STATUS_LABELS[row.status] ?? String(row.status ?? "")),
+            cell(row.reason ? String(row.reason) : "—"),
+            cell(String(row.request_count ?? 0)),
+          );
+          body.append(tr);
+        }
+        status.textContent = stores.length === 1 ? "1 requested store." : stores.length + " requested stores.";
+        table.hidden = false;
+      } catch {
+        status.textContent = "The requested-store list could not be loaded.";
+        table.hidden = true;
+      }
+    }
+
+    loadBoard();
+  </script>
+</body>
+</html>
