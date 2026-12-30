@@ -15,5 +15,5 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check privacy, support, and terms
+      - name: Check privacy, support, terms, and requested stores
         run: python3 check-pages.py
